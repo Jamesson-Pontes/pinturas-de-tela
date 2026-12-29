@@ -2,7 +2,7 @@
 
 [Visitar a galeria](https://pinturasdetela.pages.dev/)
 
-Um dos meus primeiros projetos de desenvolvimento web, criado com apoio do Codex. A proposta foi dar ao artista um jeito de atualizar a própria vitrine pelo celular.
+Um dos meus primeiros projetos de desenvolvimento web. A proposta foi dar ao artista um jeito de atualizar a própria vitrine pelo celular.
 
 O visitante pode buscar uma obra, filtrar por disponibilidade, ampliar as fotos e pedir um orçamento pelo WhatsApp. No painel, o artista pode cadastrar e editar telas, definir preços em reais, indicar trabalhos de portfólio e remover itens.
 
