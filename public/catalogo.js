@@ -29,13 +29,67 @@ function show(...nodes) {
   modal.scrollTop = 0;
 }
 dismiss.onclick = () => modal.close();
+// Os identificadores preservam a direção de arte quando o título muda.
+const series = {
+  "bf899ed6-4807-4cc7-9a89-cf59af8ae666": "violino",
+  "40b22a63-0612-4e59-89d2-88d0bbf08f63": "luar",
+  "4bd6f5d3-1daa-4875-8a8b-4a67f1aa5c31": "cavaleiro",
+  "549887cf-dba3-4f6e-9b33-a54f68f1a5cb": "estrelas",
+  "25d87484-2ca0-4eef-9eb4-c66d545bf159": "aurora",
+};
+function applyArt(container, p, image) {
+  container.dataset.serie = series[p.id] || "nova";
+  if (series[p.id]) return;
+  // Nas novas telas, escolha a família de cores da parte mais saturada.
+  image.addEventListener(
+    "load",
+    () => {
+      if (container.dataset.serie !== "nova") return;
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 12;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.drawImage(image, 0, 0, 12, 12);
+      const data = ctx.getImageData(0, 0, 12, 12).data;
+      let best = 0;
+      let family = "nova";
+      for (let i = 0; i < data.length; i += 4) {
+        const [r, g, b] = data.subarray(i, i + 3);
+        const saturation = Math.max(r, g, b) - Math.min(r, g, b);
+        if (saturation <= best) continue;
+        best = saturation;
+        if (r > g && r > b) family = g > b ? "violino" : "vinho";
+        else if (g > b) family = "aurora";
+        else family = r > g ? "luar" : "estrelas";
+      }
+      container.dataset.serie = family;
+    },
+    { once: true },
+  );
+}
 function buyButton(p) {
-  const button = el("button", actionLabel(p), "btn buy");
+  const button = el("button", "", "btn buy");
+  const texture = new Image();
+  texture.alt = "";
+  texture.loading = "lazy";
+  texture.src = photo(p);
+  const label = el(
+    "span",
+    p.status === "Disponível"
+      ? "Adicionar ao carrinho"
+      : "Encomendar semelhante",
+  );
+  const plus = el("span", "+", "plus");
+  plus.ariaHidden = "true";
+  button.ariaLabel = label.textContent + " — " + p.titulo;
+  button.title = actionLabel(p);
+  button.replaceChildren(texture, label, plus);
   button.onclick = () => add(p);
   return button;
 }
 function detailsOf(p) {
   const image = new Image();
+  applyArt(contents, p, image);
   image.src = photo(p);
   image.alt = p.titulo;
   const pin = el(
@@ -111,6 +165,7 @@ function featureAt(i) {
   if (!obras.length) return;
   index = (i + obras.length) % obras.length;
   const p = obras[index];
+  applyArt(feature.closest(".hero"), p, cover);
   cover.src = photo(p);
   cover.alt = p.titulo;
   caption.textContent = p.titulo;
@@ -178,6 +233,7 @@ function render() {
     const card = el("article"),
       open = el("button", "", "art"),
       img = new Image();
+    applyArt(card, p, img);
     img.src = photo(p);
     img.alt = p.titulo;
     img.loading = "lazy";
