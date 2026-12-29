@@ -1,0 +1,289 @@
+:root {
+  --ink: #302c26;
+  --rust: #1c4263;
+  --line: #d5cbbd;
+  color: var(--ink);
+  background: #f8f4ec;
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header,
+main,
+footer {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+header,
+footer,
+nav,
+.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+header,
+footer {
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--line);
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.23em;
+}
+.brand {
+  font: bold 1.45rem Georgia;
+  text-decoration: none;
+}
+.brand span {
+  color: var(--rust);
+  margin-left: 0.4em;
+}
+nav a,
+header > a {
+  font-size: 0.95rem;
+}
+.hero {
+  padding: clamp(2rem, 6vw, 6rem) 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  align-items: center;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  line-height: 1.05;
+}
+h1 {
+  font-size: clamp(4rem, 8vw, 7rem);
+  margin: 0.2em 0 0.35em;
+}
+h1 i {
+  color: var(--rust);
+}
+small {
+  font-size: 0.72rem;
+  letter-spacing: 0.17em;
+  font-weight: 700;
+}
+h2 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  margin: 0 0 0.6em;
+}
+h3 {
+  font-size: 1.55rem;
+  margin: 0.35em 0;
+}
+section#acervo,
+.contact {
+  border-top: 1px solid var(--line);
+  padding: 3rem 0;
+}
+.btn,
+button {
+  display: inline-block;
+  padding: 0.75rem 1.15rem;
+  background: var(--rust);
+  color: white;
+  border: 1px solid var(--rust);
+  border-radius: 4px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.outline {
+  background: transparent;
+  color: var(--rust);
+}
+.filters {
+  justify-content: flex-start;
+  align-items: end;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  gap: 2rem;
+}
+.card {
+  max-width: 450px;
+  overflow-wrap: anywhere;
+}
+.card img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: contain;
+  background: #ebe3d6;
+}
+.card p {
+  white-space: pre-line;
+}
+.tag {
+  color: var(--rust);
+  font-size: 0.85rem;
+}
+.contact {
+  margin-top: 2rem;
+}
+footer {
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+.admin {
+  max-width: 650px;
+  padding: 2rem 0 5rem;
+}
+.admin h1 {
+  font-size: 3rem;
+}
+.admin h2 {
+  font-size: 2rem;
+  margin-top: 2rem;
+}
+label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+}
+input,
+select,
+textarea {
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.7rem;
+  background: #fffdf8;
+  color: var(--ink);
+  border: 1px solid #a69b8d;
+  border-radius: 4px;
+  width: 100%;
+  min-width: 0;
+}
+textarea {
+  min-height: 90px;
+}
+form {
+  display: grid;
+  gap: 1rem;
+}
+.row {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.row button {
+  margin: 0.4rem 0.5rem 0 0;
+}
+button:disabled {
+  opacity: 0.6;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 600px) {
+  header {
+    gap: 0.65rem;
+  }
+  nav {
+    gap: 0.8rem;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .filters label {
+    width: 100%;
+  }
+  .admin h1 {
+    font-size: 2.6rem;
+  }
+}
+
+.hero p {
+  max-width: 24em;
+  margin: 0 0 1.6rem;
+  font-size: 1.1rem;
+}
+figure {
+  margin: 0 4%;
+  transform: rotate(2deg);
+  padding: 12px;
+  background: #fffcf6;
+  box-shadow: 0 12px 32px #332b2126;
+}
+figure img {
+  width: 100%;
+  display: block;
+  max-height: 460px;
+  object-fit: cover;
+}
+figcaption {
+  font: italic 18px Georgia;
+  padding: 0.7rem 0.25rem 0;
+}
+.zoom {
+  display: block;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  cursor: zoom-in;
+}
+.zoom img {
+  display: block;
+}
+.tag {
+  margin-top: 1rem;
+}
+dialog {
+  border: none;
+  background: #fffaf0;
+  padding: 12px;
+}
+dialog::backdrop {
+  background: #111c;
+}
+dialog img {
+  display: block;
+  max-width: 85vw;
+  max-height: 75vh;
+  margin-bottom: 10px;
+}
+.row img {
+  width: 80px;
+  height: 92px;
+  object-fit: cover;
+  float: left;
+  margin-right: 1rem;
+}
+.row {
+  display: flow-root;
+  overflow-wrap: anywhere;
+}
+form,
+label,
+.hero > * {
+  min-width: 0;
+}
+.contact p {
+  max-width: 36rem;
+}
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 3.65rem;
+  }
+  .row button {
+    padding: 0.65rem;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

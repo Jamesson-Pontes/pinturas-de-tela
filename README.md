@@ -1,0 +1,26 @@
+# Alcântara • Pinturas em tela
+
+[Visitar a galeria](https://pinturasdetela.pages.dev/)
+
+Um dos meus primeiros projetos de desenvolvimento web, criado com apoio do Codex. A proposta foi dar ao artista um jeito de atualizar a própria vitrine pelo celular.
+
+O visitante pode buscar uma obra, filtrar por disponibilidade, ampliar as fotos e pedir um orçamento pelo WhatsApp. No painel, o artista pode cadastrar e editar telas, definir preços em reais, indicar trabalhos de portfólio e remover itens.
+
+## Como funciona
+
+- HTML, CSS e JavaScript no navegador. O painel redimensiona as fotos antes do envio.
+- Cloudflare Pages Functions valida a chave de administração e processa as alterações.
+- Cloudflare D1 guarda os dados e as fotos. Os preços são salvos em centavos e o valor zero indica orçamento sob consulta.
+
+## Rodar localmente
+
+Com Node.js e npm instalados, copie `wrangler.example.toml` para `wrangler.toml` e configure o identificador do seu D1. Crie um arquivo local `.dev.vars` com `ADMIN_KEY` definida para uma chave aleatória de uso local.
+
+```sh
+npx wrangler d1 execute pinturasdetela-catalogo --local --file schema.sql
+npx wrangler pages dev public
+```
+
+Abra o endereço indicado no terminal e acesse `/painel` para cadastrar a primeira obra. Para produção, configure ADMIN_KEY como segredo no Pages.
+
+As pinturas e fotografias da galeria são do [perfil Alcântara](https://www.instagram.com/pinturas_de_tela/). O repositório contém o código e a estrutura do banco.

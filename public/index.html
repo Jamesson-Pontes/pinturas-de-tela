@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="theme-color" content="#f6f1e8" /><title>
+    Alcântara — Galeria</title
+  ><link rel="stylesheet" href="/style.css" />
+  <body>
+    <header>
+      <a class="brand" href="/">Alcântara<span>✳</span></a>
+      <nav>
+        <a href="#acervo">Catálogo</a
+        ><a href="https://www.instagram.com/pinturas_de_tela/">Instagram ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <small>ALCÂNTARA • ATELIÊ</small>
+          <h1>Pinturas<br /><i>em tela.</i></h1>
+          <p>
+            Escolha uma obra ou encomende uma pintura feita à mão a partir da
+            sua ideia.
+          </p>
+          <a class="btn" href="#acervo">Ver obras ↓</a>
+        </div>
+        <figure id="destaque" hidden></figure>
+      </section>
+      <section id="acervo">
+        <h2>Obras e encomendas</h2>
+        <div class="filters">
+          <label
+            >Buscar obra<input
+              id="busca"
+              type="search"
+              placeholder="Título ou descrição" /></label
+          ><label
+            >Disponibilidade<select id="filtro">
+              <option>Todas</option>
+              <option>Disponível</option>
+              <option>Vendida</option>
+              <option>Portfólio</option>
+            </select></label
+          >
+        </div>
+        <p id="aviso" role="status">Carregando obras…</p>
+        <div id="lista" class="grid"></div>
+      </section>
+      <section class="contact">
+        <h2>Que pintura você imagina?</h2>
+        <p>
+          Envie uma referência, as cores e o tamanho que você tem em mente.
+          Converse com o artista sobre o orçamento, o prazo e a entrega.
+        </p>
+        <a class="btn" href="https://wa.me/5592995146460"
+          >Pedir orçamento pelo WhatsApp ↗</a
+        >
+      </section>
+    </main>
+    <footer>Alcântara <a href="/painel">Painel da loja</a></footer>
+    <script type="module" src="/catalogo.js"></script>
+  </body>
+</html>
