@@ -2,10 +2,13 @@
 <html lang="pt-BR">
   <meta charset="utf-8" /><meta
     name="viewport"
-    content="width=device-width,initial-scale=1"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
   /><meta name="robots" content="noindex" /><title>Painel — Alcântara</title
   ><link rel="stylesheet" href="/style.css" />
-  <link rel="manifest" href="/manifest.webmanifest" /><meta
+  <link
+    rel="stylesheet"
+    href="https://pinturasdetela.pages.dev/arte.css"
+  /><link rel="manifest" href="/manifest.webmanifest" /><meta
     name="theme-color"
     content="#10253e"
   /><link rel="apple-touch-icon" href="/icon.png" />
@@ -67,9 +70,10 @@
           ><label
             >Preço em reais (deixe vazio para consulta)<input
               name="preco"
-              type="number"
-              step="0.01"
-              min="0.01" /></label
+              type="text"
+              inputmode="decimal"
+              placeholder="Ex. 145,50"
+              maxlength="12" /></label
           ><label
             >Disponibilidade<select name="status">
               <option>Disponível</option>
@@ -81,8 +85,27 @@
               name="imagem"
               type="file"
               accept="image/*" /></label
-          ><img hidden id="preview" alt="Prévia da foto" /><button>
-            Salvar obra</button
+          ><img hidden id="preview" alt="Prévia da foto" />
+          <label
+            >Estilo do botão<select name="estilo">
+              <option value="auto">Automático pela foto</option>
+              <option value="estrelas">Estrelas · azul e ouro</option>
+              <option value="luar">Luar · violeta</option>
+              <option value="aurora">Aurora · verde</option>
+              <option value="violino">Violino · cobre</option>
+              <option value="cavaleiro">Cavaleiro · preto e amarelo</option>
+              <option value="vinho">Vinho · rosa</option>
+            </select></label
+          >
+          <div id="sample" data-serie="auto">
+            <strong id="shownPrice"></strong>
+            <div class="buy">
+              <img id="texture" alt="" hidden /><span id="cta"></span
+              ><span class="plus" aria-hidden="true">+</span>
+            </div>
+            <small id="explain"></small>
+          </div>
+          <button>Salvar obra</button
           ><button type="button" class="outline" id="cancelar">Cancelar</button>
         </form>
       </div>

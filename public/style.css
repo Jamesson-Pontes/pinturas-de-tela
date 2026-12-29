@@ -513,40 +513,6 @@ article {
   border-radius: 0;
 }
 
-[data-serie] {
-  --tinta: #192438;
-  --luz: #f8df99;
-  --recorte: 50% 50%;
-}
-[data-serie="violino"] {
-  --tinta: #673116;
-  --luz: #ffd370;
-  --recorte: 52% 62%;
-}
-[data-serie="luar"] {
-  --tinta: #252269;
-  --luz: #d9deff;
-  --recorte: 53% 25%;
-}
-[data-serie="cavaleiro"] {
-  --tinta: #121418;
-  --luz: #ffc133;
-  --recorte: 55% 45%;
-}
-[data-serie="estrelas"] {
-  --tinta: #083c87;
-  --luz: #ffe16d;
-  --recorte: 58% 31%;
-}
-[data-serie="aurora"] {
-  --tinta: #043e44;
-  --luz: #81ffcf;
-  --recorte: 55% 32%;
-}
-[data-serie="vinho"] {
-  --tinta: #69203d;
-  --luz: #ffcedb;
-}
 .hero .btn,
 #next,
 #previous,
@@ -575,81 +541,6 @@ article .buy {
 }
 article > div:last-of-type {
   padding-bottom: 16px;
-}
-.buy {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  width: 100%;
-  min-height: 58px;
-  padding: 9px 13px 9px 18px;
-  color: #fffdf5;
-  background: var(--tinta);
-  text-align: left;
-  border-left: 4px solid var(--luz);
-  letter-spacing: 0.035em;
-}
-.buy img {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 58%;
-  height: 100%;
-  object-fit: cover;
-  object-position: var(--recorte);
-  z-index: -1;
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    rgba(0, 0, 0, 0.22) 36%,
-    black 84%
-  );
-}
-.buy span:first-of-type {
-  text-shadow: 0 1px 4px var(--tinta);
-}
-.plus {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 35px;
-  height: 35px;
-  background: var(--luz);
-  color: var(--tinta);
-  font: normal 26px/1 system-ui;
-  border-radius: 50%;
-}
-[data-serie="cavaleiro"] .buy {
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% calc(100% - 13px),
-    calc(100% - 13px) 100%,
-    0 100%
-  );
-}
-[data-serie="cavaleiro"] .plus {
-  border-radius: 0;
-  transform: skew(-9deg);
-}
-[data-serie="luar"] .buy {
-  border-radius: 2px 32px 32px 2px;
-}
-[data-serie="luar"] .plus {
-  box-shadow: -5px 0 0 1px #636ac4;
-}
-[data-serie="aurora"] .buy {
-  background: linear-gradient(117deg, #062033 8%, #075b5d 60%, #4fd9ae);
-}
-[data-serie="violino"] .buy {
-  border-left: 6px double var(--luz);
-}
-[data-serie="estrelas"] .plus {
-  outline: 1px dashed var(--luz);
-  outline-offset: 3px;
 }
 .buy:focus-visible {
   outline: 3px solid #2456cb;

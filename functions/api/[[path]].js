@@ -47,7 +47,7 @@ async function handle({ request, env, params }) {
   }
   if (request.method === "GET" && resource === "obras" && !id) {
     const { results } = await env.DB.prepare(
-      "SELECT id,titulo,detalhes,tamanho,centavos,status FROM obras ORDER BY criado DESC",
+      "SELECT id,titulo,detalhes,tamanho,centavos,status,estilo FROM obras ORDER BY criado DESC",
     ).all();
     return json(results);
   }
@@ -103,8 +103,18 @@ async function handle({ request, env, params }) {
     return json({}, 405);
   const data = await request.json().catch(() => null);
   if (!data) return json({}, 400);
-  const { titulo, detalhes, tamanho, centavos, status, foto } = data;
+  const { titulo, detalhes, tamanho, centavos, status, foto, estilo } = data;
   if (
+    (estilo !== undefined &&
+      ![
+        "auto",
+        "violino",
+        "luar",
+        "cavaleiro",
+        "estrelas",
+        "aurora",
+        "vinho",
+      ].includes(estilo)) ||
     typeof titulo !== "string" ||
     !titulo.trim() ||
     titulo.length > 120 ||
@@ -127,7 +137,7 @@ async function handle({ request, env, params }) {
     return json({}, 400);
   if (id) {
     const r = await env.DB.prepare(
-      "UPDATE obras SET titulo=?,detalhes=?,tamanho=?,centavos=?,status=?,foto=COALESCE(?,foto) WHERE id=?",
+      "UPDATE obras SET titulo=?,detalhes=?,tamanho=?,centavos=?,status=?,foto=COALESCE(?,foto),estilo=COALESCE(?,estilo) WHERE id=?",
     )
       .bind(
         titulo.trim(),
@@ -136,13 +146,16 @@ async function handle({ request, env, params }) {
         centavos,
         status,
         foto ?? null,
+        estilo ?? null,
         id,
       )
       .run();
     return json({ ok: !!r.meta.changes }, r.meta.changes ? 200 : 404);
   }
   const key = crypto.randomUUID();
-  await env.DB.prepare("INSERT INTO obras VALUES(?,?,?,?,?,?,?,?)")
+  await env.DB.prepare(
+    "INSERT INTO obras (id,titulo,detalhes,tamanho,centavos,status,foto,criado,estilo) VALUES(?,?,?,?,?,?,?,?,?)",
+  )
     .bind(
       key,
       titulo.trim(),
@@ -152,6 +165,7 @@ async function handle({ request, env, params }) {
       status,
       foto,
       Date.now(),
+      estilo ?? "auto",
     )
     .run();
   return json({ id: key }, 201);

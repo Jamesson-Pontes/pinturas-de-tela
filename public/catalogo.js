@@ -29,17 +29,10 @@ function show(...nodes) {
   modal.scrollTop = 0;
 }
 dismiss.onclick = () => modal.close();
-// Os identificadores preservam a direção de arte quando o título muda.
-const series = {
-  "bf899ed6-4807-4cc7-9a89-cf59af8ae666": "violino",
-  "40b22a63-0612-4e59-89d2-88d0bbf08f63": "luar",
-  "4bd6f5d3-1daa-4875-8a8b-4a67f1aa5c31": "cavaleiro",
-  "549887cf-dba3-4f6e-9b33-a54f68f1a5cb": "estrelas",
-  "25d87484-2ca0-4eef-9eb4-c66d545bf159": "aurora",
-};
 function applyArt(container, p, image) {
-  container.dataset.serie = series[p.id] || "nova";
-  if (series[p.id]) return;
+  container.dataset.serie = p.estilo || "auto";
+  if (container.dataset.serie !== "auto") return;
+  container.dataset.serie = "nova";
   // Nas novas telas, escolha a família de cores da parte mais saturada.
   image.addEventListener(
     "load",

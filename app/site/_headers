@@ -1,5 +1,5 @@
 /*
   X-Robots-Tag: noindex
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; connect-src 'self' https://pinturasdetela.pages.dev; img-src 'self' blob: https://pinturasdetela.pages.dev; frame-ancestors 'none'; form-action 'none'; base-uri 'none'
+  Content-Security-Policy: default-src 'self'; style-src 'self' https://pinturasdetela.pages.dev; connect-src 'self' https://pinturasdetela.pages.dev; img-src 'self' blob: https://pinturasdetela.pages.dev; frame-ancestors 'none'; form-action 'none'; base-uri 'none'
   Referrer-Policy: no-referrer
