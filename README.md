@@ -21,6 +21,13 @@ npx wrangler d1 execute pinturasdetela-catalogo --local --file schema.sql
 npx wrangler pages dev public
 ```
 
-Abra o endereço indicado no terminal e acesse `/painel` para cadastrar a primeira obra. Para produção, configure ADMIN_KEY como segredo no Pages.
+Para testar o Studio localmente, encerre o servidor da galeria e execute `npx wrangler pages dev app/site` na raiz do projeto. O Studio usa a API local quando acessado em localhost ou 127.0.0.1. A imagem de bastidores fica em public/atelie.webp e deve ser fornecida pelo ateliê.
+
+## Publicação
+
+O [Studio](https://alcantara-gestao.pages.dev/) é um aplicativo web separado. A pasta app/site é publicada em outro projeto Pages. O aplicativo usa a API da galeria para alterar o catálogo, o telefone, a capa e o texto de apresentação. Configure ADMIN_KEY como segredo no projeto da galeria. Para usar outros domínios, ajuste a origem permitida na API, o endereço da loja no Studio, o redirecionamento de /painel e os cabeçalhos de segurança.
+
+O visitante pode guardar referências no navegador e pedir um orçamento pelo WhatsApp. A seleção não reserva peças.
 
 As pinturas e fotografias da galeria são do [perfil Alcântara](https://www.instagram.com/pinturas_de_tela/). O repositório contém o código e a estrutura do banco.
+

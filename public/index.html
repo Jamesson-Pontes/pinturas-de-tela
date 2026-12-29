@@ -1,64 +1,149 @@
 <!doctype html>
 <html lang="pt-BR">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><meta name="theme-color" content="#f6f1e8" /><title>
-    Alcântara — Galeria</title
-  ><link rel="stylesheet" href="/style.css" />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0e2038" />
+    <title>Alcântara | Pinturas em tela e encomendas</title>
+    <meta
+      name="description"
+      content="Conheça as pinturas de Alcântara. Explore o acervo, selecione suas referências e peça um orçamento diretamente ao artista."
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
   <body>
     <header>
-      <a class="brand" href="/">Alcântara<span>✳</span></a>
-      <nav>
-        <a href="#acervo">Catálogo</a
-        ><a href="https://www.instagram.com/pinturas_de_tela/">Instagram ↗</a>
-      </nav>
+      <div class="wrap bar">
+        <a href="#" class="brand"><span>✦</span> <b id="brand">Alcântara</b></a>
+        <nav>
+          <a href="#galeria">Galeria</a><a href="#atelie">Ateliê</a
+          ><a href="#encomendas">Encomendas</a>
+        </nav>
+        <button id="saved">♡ Seleção • 0</button>
+      </div>
     </header>
     <main>
       <section class="hero">
+        <div class="wrap intro">
+          <div>
+            <small>ATELIÊ DE PINTURA</small>
+            <h1>Pinturas<br /><em>em tela</em></h1>
+            <p id="story"></p>
+            <div class="actions">
+              <a class="btn" href="#galeria">Ver galeria ↓</a
+              ><a href="#encomendas">Pedir orçamento ↗</a>
+            </div>
+          </div>
+          <div id="feature" hidden>
+            <button id="frame" aria-label="Abrir pintura em destaque">
+              <img id="cover" alt="" />
+            </button>
+            <div class="caption">
+              <span id="caption"></span
+              ><button id="previous" aria-label="Anterior">←</button
+              ><button id="next" aria-label="Próxima">→</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block" id="galeria">
+        <small>ACERVO DO ATELIÊ</small>
+        <h2>Galeria de pinturas</h2>
+        <div class="tools">
+          <input
+            id="busca"
+            type="search"
+            aria-label="Buscar obra"
+            placeholder="Buscar por nome ou descrição"
+          /><select id="filtro" aria-label="Disponibilidade">
+            <option value="">Todas as obras</option>
+            <option>Disponível</option>
+            <option>Portfólio</option>
+            <option>Vendida</option>
+          </select>
+        </div>
+        <p id="aviso" role="status">Carregando galeria…</p>
+        <div id="lista"></div>
+      </section>
+      <section id="atelie">
+        <div class="wrap studio block">
+          <img
+            src="/atelie.webp"
+            loading="lazy"
+            alt="Tela com castelo ao luar e potes de tinta na bancada do ateliê"
+          />
+          <div>
+            <small>BASTIDORES</small>
+            <h2>Na bancada de <em id="artist">Alcântara</em></h2>
+            <p>
+              A lua cheia aparece entre galhos, ilumina um castelo e recorta
+              silhuetas. Em outras telas, o céu ganha faixas de aurora ou
+              redemoinhos de tinta.
+            </p>
+            <p>
+              O que você gostaria de ver na sua tela? Uma cena de filme, uma
+              paisagem ou uma lembrança podem ser o começo da próxima pintura.
+            </p>
+            <a href="https://www.instagram.com/pinturas_de_tela/p/DhhCYQGGcsC/"
+              >Ver a série no Instagram ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="wrap block studio" id="encomendas">
         <div>
-          <small>ALCÂNTARA • ATELIÊ</small>
-          <h1>Pinturas<br /><i>em tela.</i></h1>
-          <p>
-            Escolha uma obra ou encomende uma pintura feita à mão a partir da
-            sua ideia.
-          </p>
-          <a class="btn" href="#acervo">Ver obras ↓</a>
+          <small>ENCOMENDAS</small>
+          <h2>Uma tela para você</h2>
+          <details open>
+            <summary>Como pedir uma pintura?</summary>
+            <p>
+              Conte sua ideia e indique o tamanho aproximado. Você pode enviar
+              fotos de referência na conversa com o artista.
+            </p>
+          </details>
+          <details>
+            <summary>Posso escolher um trabalho do portfólio?</summary>
+            <p>
+              Essas obras mostram trabalhos anteriores. Salve suas favoritas no
+              coração para pedir uma pintura inspirada nelas.
+            </p>
+          </details>
+          <details>
+            <summary>Como saber o preço e o prazo?</summary>
+            <p>
+              Confira o valor na ficha da obra ou solicite um orçamento. Combine
+              prazo, pagamento e entrega com o artista pelo WhatsApp.
+            </p>
+          </details>
         </div>
-        <figure id="destaque" hidden></figure>
-      </section>
-      <section id="acervo">
-        <h2>Obras e encomendas</h2>
-        <div class="filters">
+        <form id="brief">
           <label
-            >Buscar obra<input
-              id="busca"
-              type="search"
-              placeholder="Título ou descrição" /></label
+            >O que você quer pintar?<textarea
+              name="idea"
+              required
+              maxlength="600"
+              placeholder="Ex. Um céu estrelado sobre a minha cidade"
+            ></textarea></label
           ><label
-            >Disponibilidade<select id="filtro">
-              <option>Todas</option>
-              <option>Disponível</option>
-              <option>Vendida</option>
-              <option>Portfólio</option>
-            </select></label
-          >
-        </div>
-        <p id="aviso" role="status">Carregando obras…</p>
-        <div id="lista" class="grid"></div>
-      </section>
-      <section class="contact">
-        <h2>Que pintura você imagina?</h2>
-        <p>
-          Envie uma referência, as cores e o tamanho que você tem em mente.
-          Converse com o artista sobre o orçamento, o prazo e a entrega.
-        </p>
-        <a class="btn" href="https://wa.me/5592995146460"
-          >Pedir orçamento pelo WhatsApp ↗</a
-        >
+            >Tamanho aproximado<input
+              name="size"
+              maxlength="60"
+              placeholder="Ex. 40 × 50 cm" /></label
+          ><button class="btn">Continuar no WhatsApp ↗</button>
+        </form>
       </section>
     </main>
-    <footer>Alcântara <a href="/painel">Painel da loja</a></footer>
+    <footer>
+      <div class="wrap bar">
+        <a href="https://www.instagram.com/pinturas_de_tela/"
+          >@pinturas_de_tela ↗</a
+        ><a href="#">Voltar ao topo ↑</a>
+      </div>
+    </footer>
+    <dialog id="modal">
+      <button id="dismiss" aria-label="Fechar">×</button>
+      <div id="contents"></div>
+    </dialog>
     <script type="module" src="/catalogo.js"></script>
   </body>
 </html>

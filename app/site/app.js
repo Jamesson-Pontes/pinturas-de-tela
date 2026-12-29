@@ -1,10 +1,48 @@
 import { money, el } from "./shared.js";
+const base = ["localhost", "127.0.0.1"].includes(location.hostname)
+  ? "/api/"
+  : "https://pinturasdetela.pages.dev/api/";
+const config = document.querySelector("#store").elements;
+const show = (page) => {
+  msg.textContent = "";
+  for (const section of [inventory, editPane, store])
+    section.hidden = page !== section;
+  window.scrollTo(0, 0);
+};
+catalog.onclick = () => show(inventory);
+newArt.onclick = () => {
+  reset();
+  show(editPane);
+};
+settings.onclick = () => show(store);
+query.oninput = () => {
+  for (const row of items.children)
+    row.hidden = !row.textContent
+      .toLowerCase()
+      .includes(query.value.toLowerCase());
+};
+store.onsubmit = async (e) => {
+  e.preventDefault();
+  store.inert = true;
+  document.querySelector("nav").inert = true;
+  try {
+    await api("loja", "PUT", Object.fromEntries(new FormData(store)));
+    msg.textContent = "Vitrine atualizada.";
+  } catch (err) {
+    msg.textContent = err.message;
+  } finally {
+    store.inert = false;
+    document.querySelector("nav").inert = false;
+    window.scrollTo(0, 0);
+  }
+};
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
 const form = document.querySelector("#editor"),
   fields = form.elements;
 let token = "",
   editing = null;
 async function api(path, method = "GET", data) {
-  const r = await fetch("/api/" + path, {
+  const r = await fetch(base + path, {
     method,
     headers: {
       Authorization: "Bearer " + token,
@@ -23,18 +61,32 @@ async function api(path, method = "GET", data) {
 function reset() {
   editing = null;
   form.reset();
+  preview.hidden = true;
   heading.textContent = "Adicionar obra";
   fields.imagem.required = true;
 }
 async function refresh() {
   const obras = await api("obras");
   items.replaceChildren();
+  query.value = "";
+  stats.textContent =
+    obras.length +
+    " obras · " +
+    obras.filter((p) => p.status === "Disponível").length +
+    " disponíveis";
+  const current = await api("loja");
+  config.destaque.replaceChildren(new Option("Mais recente", ""));
+  for (const p of obras) config.destaque.add(new Option(p.titulo, p.id));
+  for (const k of Object.keys(current)) config[k].value = current[k];
   if (!obras.length) items.textContent = "Nenhuma obra cadastrada.";
   for (const p of obras) {
     const row = el("div", "", "row"),
       edit = el("button", "Editar", "outline"),
       remove = el("button", "Excluir", "outline");
     edit.onclick = () => {
+      show(editPane);
+      preview.src = thumb.src;
+      preview.hidden = false;
       editing = p.id;
       for (const k of ["titulo", "detalhes", "tamanho", "status"])
         fields[k].value = p[k];
@@ -56,7 +108,7 @@ async function refresh() {
       }
     };
     const thumb = new Image();
-    thumb.src = "/api/foto/" + p.id;
+    thumb.src = base + "foto/" + p.id;
     thumb.alt = p.titulo;
     thumb.loading = "lazy";
     row.append(
@@ -85,7 +137,16 @@ login.onsubmit = async (e) => {
   }
 };
 sair.onclick = () => location.reload();
-cancelar.onclick = reset;
+cancelar.onclick = () => {
+  reset();
+  show(inventory);
+};
+fields.imagem.onchange = () => {
+  if (fields.imagem.files.length) {
+    preview.src = URL.createObjectURL(fields.imagem.files[0]);
+    preview.hidden = false;
+  }
+};
 async function photo(file) {
   const img = await createImageBitmap(file);
   const scale = Math.min(1, 1280 / Math.max(img.width, img.height));
@@ -109,6 +170,7 @@ form.onsubmit = async (e) => {
   if (form.inert) return;
   form.inert = true;
   items.inert = true;
+  document.querySelector("nav").inert = true;
   btn.disabled = true;
   btn.textContent = "Salvando…";
   try {
@@ -125,6 +187,7 @@ form.onsubmit = async (e) => {
     );
     reset();
     await refresh();
+    show(inventory);
     msg.textContent = "Obra salva no catálogo.";
     msg.scrollIntoView();
   } catch (e) {
@@ -134,6 +197,7 @@ form.onsubmit = async (e) => {
     btn.disabled = false;
     form.inert = false;
     items.inert = false;
+    document.querySelector("nav").inert = false;
     btn.textContent = "Salvar obra";
   }
 };
