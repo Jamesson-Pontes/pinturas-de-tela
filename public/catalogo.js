@@ -1,3 +1,4 @@
+import { connectCart, add, actionLabel, productPrice } from "./carrinho.js";
 import { money, el } from "./shared.js";
 let obras = [],
   loja,
@@ -11,7 +12,7 @@ const chat = (text) =>
   "https://wa.me/" + loja.whatsapp + "?text=" + encodeURIComponent(text);
 const selected = () => obras.filter((p) => favorites.has(p.id));
 function updateCount() {
-  saved.textContent = "♡ Seleção • " + selected().length;
+  saved.textContent = "♡ " + selected().length;
 }
 function toggle(p) {
   if (favorites.has(p.id)) favorites.delete(p.id);
@@ -28,22 +29,15 @@ function show(...nodes) {
   modal.scrollTop = 0;
 }
 dismiss.onclick = () => modal.close();
+function buyButton(p) {
+  const button = el("button", actionLabel(p), "btn buy");
+  button.onclick = () => add(p);
+  return button;
+}
 function detailsOf(p) {
   const image = new Image();
   image.src = photo(p);
   image.alt = p.titulo;
-  const order = el(
-    "a",
-    p.status === "Disponível"
-      ? "Consultar disponibilidade ↗"
-      : "Pedir algo parecido ↗",
-    "btn",
-  );
-  order.href = chat(
-    "Olá! Vi a pintura “" +
-      p.titulo +
-      "” na galeria e gostaria de um orçamento.",
-  );
   const pin = el(
     "button",
     favorites.has(p.id) ? "♥ Remover da seleção" : "♡ Salvar na seleção",
@@ -53,12 +47,26 @@ function detailsOf(p) {
     detailsOf(p);
   };
   const actions = el("div", "", "actions");
-  actions.append(order, pin);
+  actions.append(buyButton(p), pin);
+  const room = el("button", "Simular na parede", "room-toggle");
+  const preview = el("div", "", "room");
+  preview.hidden = true;
+  const miniature = image.cloneNode();
+  preview.append(miniature);
+  room.onclick = () => {
+    preview.hidden = !preview.hidden;
+    image.hidden = !image.hidden;
+    room.textContent = preview.hidden
+      ? "Simular na parede"
+      : "Voltar à foto original";
+  };
   show(
     image,
+    preview,
+    room,
     el("small", p.status),
     el("h3", p.titulo),
-    el("strong", money(p.centavos)),
+    el("strong", money(productPrice(p))),
     el("p", [p.tamanho, p.detalhes].filter(Boolean).join("\n")),
     actions,
   );
@@ -106,6 +114,7 @@ function featureAt(i) {
   cover.src = photo(p);
   cover.alt = p.titulo;
   caption.textContent = p.titulo;
+  caption.onclick = () => detailsOf(p);
   frame.onclick = () => detailsOf(p);
   feature.hidden = false;
   previous.hidden = next.hidden = obras.length < 2;
@@ -117,9 +126,43 @@ const normalize = (s) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
+let theme = "";
+const collections = {
+  "Céus e paisagens": /aurora|noite estrelada|luar|paisagem|ceu|mar |floresta/,
+  "Cinema e personagens": /cavaleiro|cinema|personagem|filme/,
+  Música: /violinista|musica|piano|violao/,
+};
+function match(p, key) {
+  return !key || collections[key].test(normalize(p.titulo + " " + p.detalhes));
+}
+function filters() {
+  themes.replaceChildren();
+  for (const key of ["", ...Object.keys(collections)]) {
+    const count = obras.filter((p) => match(p, key)).length;
+    if (!count) continue;
+    const tab = el("button", (key || "Tudo") + " (" + count + ")");
+    tab.setAttribute("aria-pressed", key === theme);
+    tab.onclick = () => {
+      theme = key;
+      filters();
+      render();
+    };
+    themes.append(tab);
+  }
+}
+document.addEventListener("catalogchange", ({ detail }) => {
+  obras = detail.works;
+  loja = detail.settings;
+  feature.hidden = !obras.length;
+  featureAt(index);
+  updateCount();
+  filters();
+  render();
+});
 function render() {
   const results = obras.filter(
     (p) =>
+      match(p, theme) &&
       (!filtro.value || p.status === filtro.value) &&
       normalize(p.titulo + " " + p.detalhes).includes(
         normalize(busca.value.trim()),
@@ -153,7 +196,8 @@ function render() {
       heart,
       el("small", p.status),
       title,
-      el("div", money(p.centavos)),
+      el("div", money(productPrice(p))),
+      buyButton(p),
     );
     lista.append(card);
   }
@@ -184,6 +228,14 @@ try {
       obras.findIndex((p) => p.id === loja.destaque),
     ),
   );
+  connectCart(obras, loja.whatsapp);
+  filters();
+  function openLinked() {
+    const linked = obras.find((p) => location.hash === "#obra-" + p.id);
+    if (linked) detailsOf(linked);
+  }
+  window.addEventListener("hashchange", openLinked);
+  openLinked();
   updateCount();
   render();
   busca.oninput = render;

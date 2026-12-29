@@ -27,7 +27,7 @@ Para testar o Studio localmente, encerre o servidor da galeria e execute `npx wr
 
 O [Studio](https://alcantara-gestao.pages.dev/) é um aplicativo web separado. A pasta app/site é publicada em outro projeto Pages. O aplicativo usa a API da galeria para alterar o catálogo, o telefone, a capa e o texto de apresentação. Configure ADMIN_KEY como segredo no projeto da galeria. Para usar outros domínios, ajuste a origem permitida na API, o endereço da loja no Studio, o redirecionamento de /painel e os cabeçalhos de segurança.
 
-O visitante pode guardar referências no navegador e pedir um orçamento pelo WhatsApp. A seleção não reserva peças.
+O visitante pode guardar referências no navegador e pedir um orçamento pelo WhatsApp. O carrinho mantém as quantidades no navegador, confere os preços atuais e monta uma mensagem com o subtotal, referências, medidas e itens sob consulta. O envio pelo WhatsApp depende da confirmação do cliente. A seleção não reserva peças.
 
 As pinturas e fotografias da galeria são do [perfil Alcântara](https://www.instagram.com/pinturas_de_tela/). O repositório contém o código e a estrutura do banco.
 

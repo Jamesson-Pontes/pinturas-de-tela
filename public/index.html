@@ -14,20 +14,22 @@
   <body>
     <header>
       <div class="wrap bar">
-        <a href="#" class="brand"><span>✦</span> <b id="brand">Alcântara</b></a>
+        <a href="#" class="brand">Pinturas de Tela</a>
         <nav>
-          <a href="#galeria">Galeria</a><a href="#atelie">Ateliê</a
+          <a href="#galeria">Pinturas</a><a href="#atelie">Ateliê</a
           ><a href="#encomendas">Encomendas</a>
         </nav>
-        <button id="saved">♡ Seleção • 0</button>
+        <div class="shop">
+          <button id="saved" aria-label="Favoritas">♡ 0</button
+          ><button id="cart" disabled>Carrinho (0)</button>
+        </div>
       </div>
     </header>
     <main>
       <section class="hero">
         <div class="wrap intro">
-          <div>
-            <small>ATELIÊ DE PINTURA</small>
-            <h1>Pinturas<br /><em>em tela</em></h1>
+          <div class="signature">
+            <h1 id="brand">Alcântara</h1>
             <p id="story"></p>
             <div class="actions">
               <a class="btn" href="#galeria">Ver galeria ↓</a
@@ -39,7 +41,7 @@
               <img id="cover" alt="" />
             </button>
             <div class="caption">
-              <span id="caption"></span
+              <button id="caption"></button
               ><button id="previous" aria-label="Anterior">←</button
               ><button id="next" aria-label="Próxima">→</button>
             </div>
@@ -47,8 +49,8 @@
         </div>
       </section>
       <section class="wrap block" id="galeria">
-        <small>ACERVO DO ATELIÊ</small>
-        <h2>Galeria de pinturas</h2>
+        <h2>As telas</h2>
+        <div id="themes" aria-label="Filtrar por tema"></div>
         <div class="tools">
           <input
             id="busca"
@@ -74,7 +76,7 @@
           />
           <div>
             <small>BASTIDORES</small>
-            <h2>Na bancada de <em id="artist">Alcântara</em></h2>
+            <h2>No ateliê de <em id="artist">Alcântara</em></h2>
             <p>
               A lua cheia aparece entre galhos, ilumina um castelo e recorta
               silhuetas. Em outras telas, o céu ganha faixas de aurora ou
@@ -94,6 +96,14 @@
         <div>
           <small>ENCOMENDAS</small>
           <h2>Uma tela para você</h2>
+          <details>
+            <summary>Como funciona o carrinho?</summary>
+            <p>
+              Junte telas e referências. O carrinho soma os preços publicados e
+              marca as peças que precisam de orçamento. Confira o pedido no
+              WhatsApp e toque em enviar para falar com o artista.
+            </p>
+          </details>
           <details open>
             <summary>Como pedir uma pintura?</summary>
             <p>
@@ -143,6 +153,39 @@
     <dialog id="modal">
       <button id="dismiss" aria-label="Fechar">×</button>
       <div id="contents"></div>
+    </dialog>
+    <dialog id="bag" aria-labelledby="bagTitle">
+      <div class="bag-top">
+        <h2 id="bagTitle">Carrinho</h2>
+        <button type="button" id="back" aria-label="Fechar carrinho">×</button>
+      </div>
+      <div id="lines"></div>
+      <p role="status" id="notice"></p>
+      <form id="checkout" hidden>
+        <strong id="amount" aria-live="polite"></strong
+        ><span id="pending"></span>
+        <label
+          >Nome (opcional)<input
+            name="customer"
+            maxlength="60"
+            autocomplete="name"
+        /></label>
+        <label
+          >Cidade e estado (opcional)<input
+            name="city"
+            maxlength="70"
+            placeholder="Para consultar o frete"
+        /></label>
+        <label
+          >Observações (opcional)<textarea
+            name="note"
+            maxlength="300"
+            placeholder="Cores, medidas ou data desejada"
+          ></textarea>
+        </label>
+        <button class="btn">Revisar pedido no WhatsApp ↗</button>
+      </form>
+      <button id="continue">Continuar escolhendo</button>
     </dialog>
     <script type="module" src="/catalogo.js"></script>
   </body>
